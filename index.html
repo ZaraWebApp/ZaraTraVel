@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍭 旅遊指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #FFF4C2 0%, #FFE29A 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #6B4A1A;
+        }
+
+        :root {
+            --orange-bright: #FF8C42;
+            --orange-soft: #FFB347;
+            --yellow-bright: #FFD966;
+            --yellow-soft: #FFEAA7;
+            --cream: #FFF9E6;
+            --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 28px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            padding: 16px 30px;
+            border-radius: 60px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-left: auto;
+            margin-right: auto;
+            border: 3px solid var(--yellow-bright);
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            color: #D45A1A;
+            text-shadow: 2px 2px 0 #FFEAA7;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .header .emoji-big {
+            font-size: 2.8rem;
+        }
+
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            background: #FFF9E6;
+            border: 2px solid #fff;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #A66A2A;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #E8B860, var(--shadow-sm);
+            transition: all 0.1s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-btn.active {
+            background: var(--orange-soft);
+            color: #FFFFFF;
+            box-shadow: 0 2px 0 #D97A20, var(--shadow-sm);
+            transform: translateY(4px);
+            border-color: var(--yellow-bright);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        .toggle-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #D97A20;
+        }
+
+        .panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--yellow-soft);
+            margin-bottom: 30px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #D45A1A;
+            border-bottom: 4px dashed var(--yellow-bright);
+            padding-bottom: 12px;
+            font-weight: 800;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #B85A1A;
+            margin: 20px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #FFFFFA;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--yellow-soft);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        input, select, textarea, button {
+            font-size: 1rem;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 2px solid #FFE0A0;
+            background: #FFFEFA;
+            outline: none;
+            transition: 0.2s;
+            width: 100%;
+            margin-bottom: 12px;
+            color: #5A3A1A;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--orange-bright);
+            box-shadow: 0 0 0 4px #FFE8B0;
+        }
+
+        button {
+            background: var(--orange-soft);
+            border: 2px solid white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #D97A20, var(--shadow-sm);
+            transition: 0.1s;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+            padding: 12px 28px;
+            font-family: inherit;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #D97A20;
+        }
+
+        button.secondary {
+            background: var(--yellow-bright);
+            box-shadow: 0 4px 0 #D9A020;
+            color: #7A4A1A;
+            text-shadow: none;
+        }
+
+        button.small {
+            padding: 6px 16px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 0 #D97A20;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .tag {
+            background: var(--yellow-bright);
+            border-radius: 30px;
+            padding: 6px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin: 4px;
+            border: 2px solid white;
+            box-shadow: 0 2px 0 #D9A020;
+            color: #6A3A0A;
+        }
+
+        .category-list, .region-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .spot-card {
+            background: #FFFFF0;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 3px solid white;
+            box-shadow: 0 8px 0 #FFD966, var(--shadow-sm);
+        }
+
+        .spot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .spot-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #C25A0A;
+        }
+
+        .vote-badge {
+            background: var(--orange-soft);
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            border: 2px solid white;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        .comment-bubble {
+            background: #FFF6E0;
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin: 6px 0;
+            border-left: 8px solid var(--yellow-bright);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avoid-bubble {
+            background: #FFE8E0;
+            border-left-color: #FF9A5A;
+        }
+
+        .sort-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .search-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .search-group > * {
+            flex: 1 0 160px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .password-area {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .error-msg {
+            color: #D94A2A;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .success-msg {
+            color: #4A9E4A;
+            font-weight: 700;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #B85A1A;
+        }
+
+        .footer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div style="display: flex; justify-content: center;">
+        <div class="header">
+            <span class="emoji-big">🍊</span>
+            <h1>旅遊指南</h1>
+            <span class="emoji-big">🌞</span>
+        </div>
+    </div>
+
+    <div class="view-toggle">
+        <button class="toggle-btn active" id="visitorToggle">👀 訪客面板</button>
+        <button class="toggle-btn" id="adminToggle">🔐 管理員面板</button>
+    </div>
+
+    <div id="adminPanel" class="panel">
+        <div id="adminLoginArea">
+            <h2>🔑 管理員登入</h2>
+            <div class="password-area card">
+                <input type="password" id="adminPasswordInput" placeholder="輸入密碼" autocomplete="off">
+                <button id="loginBtn">🚪 登入</button>
+                <div id="loginError" class="error-msg"></div>
+            </div>
+        </div>
+
+        <div id="adminMainArea" class="hidden">
+            <h2>⚙️ 管理員控制台 <span style="font-size:1rem; margin-left:auto;">🍊</span></h2>
+
+            <div class="card">
+                <h3>🏝️ 建立目的地</h3>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <input type="text" id="newDestinationInput" placeholder="例如: 東京、大阪、首爾" style="flex:2;">
+                    <button id="addDestinationBtn" style="flex:1;">➕ 新增目的地</button>
+                </div>
+                <div style="margin-top: 16px;">
+                    <strong>現有目的地：</strong>
+                    <div id="destinationListContainer" class="category-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏷️ 類別管理</h3>
+                <div class="category-list" id="categoryListContainer"></div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+                    <input type="text" id="newCategoryInput" placeholder="新增類別名稱" style="flex:2;">
+                    <button id="addCategoryBtn">➕ 新增類別</button>
+                </div>
+                <div id="categoryEditArea" style="margin-top: 20px;"></div>
+            </div>
+
+            <div class="card">
+                <h3>📍 新增推薦景點</h3>
+                <div class="grid-2">
+                    <div>
+                        <label>目的地 🏝️</label>
+                        <select id="spotDestinationSelect"></select>
+                        <label>類別 🏷️</label>
+                        <select id="spotCategorySelect"></select>
+                        <label>地區 📍 (由管理員建立選單)</label>
+                        <select id="spotRegionSelect"></select>
+                        <label>名稱 ✨</label>
+                        <input type="text" id="spotNameInput" placeholder="景點名稱">
+                    </div>
+                    <div>
+                        <label>營業時間 ⏰</label>
+                        <input type="text" id="spotHoursInput" placeholder="例如: 10:00 - 22:00">
+                        <label>特色 🌟</label>
+                        <textarea id="spotFeatureInput" rows="2" placeholder="簡短特色描述"></textarea>
+                        <label>網址 🔗</label>
+                        <input type="url" id="spotUrlInput" placeholder="https://...">
+                    </div>
+                </div>
+                <button id="addSpotBtn" style="margin-top: 12px;">💾 儲存景點</button>
+                <div id="spotMsg" class="success-msg"></div>
+            </div>
+
+            <div class="card">
+                <h3>🗺️ 地區管理 (供選單使用)</h3>
+                <div class="region-list" id="regionListContainer"></div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+                    <input type="text" id="newRegionInput" placeholder="新增地區 (例如: 澀谷、心齋橋)" style="flex:2;">
+                    <button id="addRegionBtn">➕ 新增地區</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="visitorPanel" class="panel active">
+        <h2>🌸 探索旅遊景點</h2>
+
+        <div class="card">
+            <label style="font-weight: 700; font-size: 1.2rem;">📍 先選擇地區：</label>
+            <select id="visitorRegionSelect" style="max-width: 300px; display: inline-block;"></select>
+        </div>
+
+        <div class="card">
+            <div class="search-group">
+                <select id="visitorCategorySelect">
+                    <option value="">全部類別</option>
+                </select>
+                <select id="visitorRegionFilter">
+                    <option value="">全部地區</option>
+                </select>
+                <select id="visitorOpenFilter">
+                    <option value="all">全部</option>
+                    <option value="open">營業中</option>
+                </select>
+                <input type="text" id="visitorSearchName" placeholder="🔍 名稱搜尋">
+                <input type="text" id="visitorSearchFeature" placeholder="✨ 特色搜尋">
+            </div>
+            <div class="btn-group" style="margin-top: 12px;">
+                <button id="searchBtn">🔎 搜尋</button>
+                <button id="resetSearchBtn" class="secondary">🔄 重置</button>
+            </div>
+        </div>
+
+        <div class="sort-bar">
+            <div>
+                <button id="sortByVotesBtn">🗳️ 按票數排序 (多→少)</button>
+                <button id="showAvoidZoneBtn">⚠️ 避雷專區</button>
+            </div>
+        </div>
+
+        <div id="visitorSpotList"><div class="loading">⏳ 載入資料中...</div></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzWh6aaMPoo4iyTklTKA2RnWY7qFjyXFiAjorYqiCeAfY0WFv_K6F5FxizT2PbIK4HHmA/exec';
+        const ADMIN_PASSWORD = 'TRAvel2777';
+
+        let db = { categories: [], destinations: [], regions: [], spots: [] };
+        let isAdminLoggedIn = false;
+        let currentSortByVotes = false;
+        let showAvoidZone = false;
+        let isLoading = true;
+
+        // ---------- API ----------
+        async function fetchAllData() {
+            isLoading = true;
+            try {
+                const res = await fetch(API_URL);
+                const json = await res.json();
+                if (json.ok) {
+                    db = json.data;
+                } else {
+                    console.error('讀取失敗', json.error);
+                    alert('讀取資料失敗：' + json.error);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('無法連接後端，請檢查網絡或 API 網址。');
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        async function apiPost(payload) {
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                return await res.json();
+            } catch (err) {
+                console.error(err);
+                return { ok: false, error: '網絡錯誤' };
+            }
+        }
+
+        // ---------- DOM ----------
+        const visitorToggle = document.getElementById('visitorToggle');
+        const adminToggle = document.getElementById('adminToggle');
+        const visitorPanel = document.getElementById('visitorPanel');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminLoginArea = document.getElementById('adminLoginArea');
+        const adminMainArea = document.getElementById('adminMainArea');
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+
+        const newDestinationInput = document.getElementById('newDestinationInput');
+        const addDestinationBtn = document.getElementById('addDestinationBtn');
+        const destinationListContainer = document.getElementById('destinationListContainer');
+        const categoryListContainer = document.getElementById('categoryListContainer');
+        const newCategoryInput = document.getElementById('newCategoryInput');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+        const categoryEditArea = document.getElementById('categoryEditArea');
+        const spotDestinationSelect = document.getElementById('spotDestinationSelect');
+        const spotCategorySelect = document.getElementById('spotCategorySelect');
+        const spotRegionSelect = document.getElementById('spotRegionSelect');
+        const spotNameInput = document.getElementById('spotNameInput');
+        const spotHoursInput = document.getElementById('spotHoursInput');
+        const spotFeatureInput = document.getElementById('spotFeatureInput');
+        const spotUrlInput = document.getElementById('spotUrlInput');
+        const addSpotBtn = document.getElementById('addSpotBtn');
+        const spotMsg = document.getElementById('spotMsg');
+        const regionListContainer = document.getElementById('regionListContainer');
+        const newRegionInput = document.getElementById('newRegionInput');
+        const addRegionBtn = document.getElementById('addRegionBtn');
+
+        const visitorRegionSelect = document.getElementById('visitorRegionSelect');
+        const visitorCategorySelect = document.getElementById('visitorCategorySelect');
+        const visitorRegionFilter = document.getElementById('visitorRegionFilter');
+        const visitorOpenFilter = document.getElementById('visitorOpenFilter');
+        const visitorSearchName = document.getElementById('visitorSearchName');
+        const visitorSearchFeature = document.getElementById('visitorSearchFeature');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetSearchBtn = document.getElementById('resetSearchBtn');
+        const sortByVotesBtn = document.getElementById('sortByVotesBtn');
+        const showAvoidZoneBtn = document.getElementById('showAvoidZoneBtn');
+        const visitorSpotList = document.getElementById('visitorSpotList');
+
+        // ---------- 面板切換 ----------
+        visitorToggle.addEventListener('click', () => {
+            visitorToggle.classList.add('active');
+            adminToggle.classList.remove('active');
+            visitorPanel.classList.add('active');
+            adminPanel.classList.remove('active');
+        });
+
+        adminToggle.addEventListener('click', () => {
+            adminToggle.classList.add('active');
+            visitorToggle.classList.remove('active');
+            adminPanel.classList.add('active');
+            visitorPanel.classList.remove('active');
+            if (isAdminLoggedIn) {
+                adminLoginArea.classList.add('hidden');
+                adminMainArea.classList.remove('hidden');
+            } else {
+                adminLoginArea.classList.remove('hidden');
+                adminMainArea.classList.add('hidden');
+            }
+        });
+
+        // ---------- 管理員登入 ----------
+        loginBtn.addEventListener('click', () => {
+            if (adminPasswordInput.value === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                adminLoginArea.classList.add('hidden');
+                adminMainArea.classList.remove('hidden');
+                loginError.textContent = '';
+                adminPasswordInput.value = '';
+                renderAdminAll();
+            } else {
+                loginError.textContent = '❌ 密碼錯誤，請重新輸入';
+            }
+        });
+
+        adminPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+
+        // ---------- 管理員渲染 ----------
+        function renderAdminAll() {
+            renderDestinationsAdmin();
+            renderCategoriesAdmin();
+            renderRegionsAdmin();
+            populateSelectsAdmin();
+        }
+
+        function renderDestinationsAdmin() {
+            destinationListContainer.innerHTML = '';
+            (db.destinations || []).forEach(d => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerHTML = `🏝️ ${d} `;
+                const delBtn = document.createElement('button');
+                delBtn.className = 'small';
+                delBtn.style.padding = '2px 8px';
+                delBtn.style.marginLeft = '8px';
+                delBtn.innerHTML = '🗑️';
+                delBtn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (!confirm(`確定刪除目的地「${d}」嗎？`)) return;
+                    const result = await apiPost({ action: 'deleteConfig', type: 'destination', value: d });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderAdminAll();
+                        renderVisitorPanel();
+                    } else {
+                        alert('刪除失敗：' + result.error);
+                    }
+                });
+                span.appendChild(delBtn);
+                destinationListContainer.appendChild(span);
+            });
+        }
+
+        function renderCategoriesAdmin() {
+            categoryListContainer.innerHTML = '';
+            (db.categories || []).forEach(cat => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerHTML = `🏷️ ${cat} `;
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'small';
+                editBtn.style.padding = '2px 8px';
+                editBtn.innerHTML = '✏️';
+                editBtn.style.marginLeft = '4px';
+                editBtn.addEventListener('click', () => showEditCategory(cat));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'small';
+                delBtn.style.padding = '2px 8px';
+                delBtn.innerHTML = '🗑️';
+                delBtn.addEventListener('click', async () => {
+                    if (!confirm(`刪除類別「${cat}」？`)) return;
+                    const result = await apiPost({ action: 'deleteConfig', type: 'category', value: cat });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderAdminAll();
+                        renderVisitorPanel();
+                    } else {
+                        alert('刪除失敗：' + result.error);
+                    }
+                });
+
+                span.appendChild(editBtn);
+                span.appendChild(delBtn);
+                categoryListContainer.appendChild(span);
+            });
+        }
+
+        function showEditCategory(oldCat) {
+            categoryEditArea.innerHTML = `
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                    <input type="text" id="editCategoryInput" value="${oldCat}" style="flex:2;">
+                    <button id="saveCategoryBtn">💾 儲存</button>
+                    <button id="cancelEditCatBtn" class="secondary">取消</button>
+                </div>
+            `;
+            document.getElementById('saveCategoryBtn').addEventListener('click', async () => {
+                const newName = document.getElementById('editCategoryInput').value.trim();
+                if (!newName || newName === oldCat) {
+                    categoryEditArea.innerHTML = '';
+                    return;
+                }
+                const result = await apiPost({
+                    action: 'renameConfig',
+                    type: 'category',
+                    oldValue: oldCat,
+                    newValue: newName
+                });
+                if (result.ok) {
+                    await fetchAllData();
+                    renderAdminAll();
+                    renderVisitorPanel();
+                    categoryEditArea.innerHTML = '';
+                } else {
+                    alert('儲存失敗：' + result.error);
+                }
+            });
+            document.getElementById('cancelEditCatBtn').addEventListener('click', () => {
+                categoryEditArea.innerHTML = '';
+            });
+        }
+
+        function renderRegionsAdmin() {
+            regionListContainer.innerHTML = '';
+            (db.regions || []).forEach(region => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerHTML = `📍 ${region} `;
+                const delBtn = document.createElement('button');
+                delBtn.className = 'small';
+                delBtn.style.padding = '2px 8px';
+                delBtn.innerHTML = '🗑️';
+                delBtn.addEventListener('click', async () => {
+                    if (!confirm(`刪除地區「${region}」？`)) return;
+                    const result = await apiPost({ action: 'deleteConfig', type: 'region', value: region });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderAdminAll();
+                        renderVisitorPanel();
+                    } else {
+                        alert('刪除失敗：' + result.error);
+                    }
+                });
+                span.appendChild(delBtn);
+                regionListContainer.appendChild(span);
+            });
+        }
+
+        function populateSelectsAdmin() {
+            spotDestinationSelect.innerHTML = (db.destinations || []).map(d => `<option value="${d}">${d}</option>`).join('');
+            spotCategorySelect.innerHTML = (db.categories || []).map(c => `<option value="${c}">${c}</option>`).join('');
+            spotRegionSelect.innerHTML = (db.regions || []).map(r => `<option value="${r}">${r}</option>`).join('');
+        }
+
+        // ---------- 管理員新增操作 ----------
+        addDestinationBtn.addEventListener('click', async () => {
+            const val = newDestinationInput.value.trim();
+            if (!val) return;
+            if (db.destinations.includes(val)) { alert('已存在'); return; }
+            const result = await apiPost({ action: 'addConfig', type: 'destination', value: val });
+            if (result.ok) {
+                newDestinationInput.value = '';
+                await fetchAllData();
+                renderAdminAll();
+                renderVisitorPanel();
+            } else {
+                alert('新增失敗：' + result.error);
+            }
+        });
+
+        addCategoryBtn.addEventListener('click', async () => {
+            const val = newCategoryInput.value.trim();
+            if (!val) return;
+            if (db.categories.includes(val)) { alert('已存在'); return; }
+            const result = await apiPost({ action: 'addConfig', type: 'category', value: val });
+            if (result.ok) {
+                newCategoryInput.value = '';
+                await fetchAllData();
+                renderAdminAll();
+                renderVisitorPanel();
+            } else {
+                alert('新增失敗：' + result.error);
+            }
+        });
+
+        addRegionBtn.addEventListener('click', async () => {
+            const val = newRegionInput.value.trim();
+            if (!val) return;
+            if (db.regions.includes(val)) { alert('已存在'); return; }
+            const result = await apiPost({ action: 'addConfig', type: 'region', value: val });
+            if (result.ok) {
+                newRegionInput.value = '';
+                await fetchAllData();
+                renderAdminAll();
+                renderVisitorPanel();
+            } else {
+                alert('新增失敗：' + result.error);
+            }
+        });
+
+        addSpotBtn.addEventListener('click', async () => {
+            const destination = spotDestinationSelect.value;
+            const category = spotCategorySelect.value;
+            const region = spotRegionSelect.value;
+            const name = spotNameInput.value.trim();
+            const hours = spotHoursInput.value.trim();
+            const feature = spotFeatureInput.value.trim();
+            const url = spotUrlInput.value.trim();
+
+            if (!name) { alert('請輸入景點名稱'); return; }
+
+            const result = await apiPost({
+                action: 'addSpot',
+                destination,
+                category,
+                region,
+                name,
+                hours: hours || '未提供',
+                feature: feature || '暫無特色',
+                url: url || ''
+            });
+
+            if (result.ok) {
+                spotMsg.textContent = '✅ 景點已新增！';
+                spotNameInput.value = '';
+                spotHoursInput.value = '';
+                spotFeatureInput.value = '';
+                spotUrlInput.value = '';
+                await fetchAllData();
+                renderVisitorPanel();
+                renderAdminAll();
+                setTimeout(() => spotMsg.textContent = '', 2000);
+            } else {
+                alert('新增失敗：' + result.error);
+            }
+        });
+
+        // ---------- 訪客渲染 ----------
+        function renderVisitorPanel() {
+            const currentRegion = visitorRegionSelect.value;
+            visitorRegionSelect.innerHTML = '<option value="">-- 請選擇地區 --</option>' +
+                (db.regions || []).map(r => `<option value="${r}">${r}</option>`).join('');
+            if (currentRegion && db.regions.includes(currentRegion)) {
+                visitorRegionSelect.value = currentRegion;
+            } else {
+                visitorRegionSelect.value = '';
+            }
+
+            visitorCategorySelect.innerHTML = '<option value="">全部類別</option>' +
+                (db.categories || []).map(c => `<option value="${c}">${c}</option>`).join('');
+            visitorRegionFilter.innerHTML = '<option value="">全部地區</option>' +
+                (db.regions || []).map(r => `<option value="${r}">${r}</option>`).join('');
+
+            renderVisitorSpots();
+        }
+
+        function renderVisitorSpots() {
+            if (isLoading) {
+                visitorSpotList.innerHTML = '<div class="loading">⏳ 載入資料中...</div>';
+                return;
+            }
+
+            const selectedRegion = visitorRegionSelect.value;
+            const filterCategory = visitorCategorySelect.value;
+            const filterRegion = visitorRegionFilter.value;
+            const filterOpen = visitorOpenFilter.value;
+            const searchName = visitorSearchName.value.trim().toLowerCase();
+            const searchFeature = visitorSearchFeature.value.trim().toLowerCase();
+
+            let filtered = (db.spots || []).slice();
+
+            if (!selectedRegion) {
+                visitorSpotList.innerHTML = '<div class="card" style="text-align:center; padding:40px;">🍭 請先選擇地區以瀏覽景點</div>';
+                return;
+            }
+            filtered = filtered.filter(s => s.region === selectedRegion);
+
+            if (filterCategory) filtered = filtered.filter(s => s.category === filterCategory);
+            if (filterRegion) filtered = filtered.filter(s => s.region === filterRegion);
+            if (filterOpen === 'open') {
+                filtered = filtered.filter(s => s.hours && !s.hours.includes('休息') && s.hours !== '未提供');
+            }
+
+            if (searchName) filtered = filtered.filter(s => s.name.toLowerCase().includes(searchName));
+            if (searchFeature) filtered = filtered.filter(s => s.feature.toLowerCase().includes(searchFeature));
+
+            if (currentSortByVotes) {
+                filtered.sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0));
+            }
+
+            if (showAvoidZone) {
+                const avoidSpots = filtered.filter(s => s.avoids && s.avoids.length > 0);
+                if (avoidSpots.length === 0) {
+                    visitorSpotList.innerHTML = '<div class="card" style="text-align:center;">✨ 目前沒有避雷資訊</div>';
+                    return;
+                }
+                visitorSpotList.innerHTML = avoidSpots.map(s => `
+                    <div class="spot-card">
+                        <div class="spot-header">
+                            <span class="spot-name">⚠️ ${s.name} (${s.region})</span>
+                        </div>
+                        <div><strong>避雷原因：</strong></div>
+                        ${s.avoids.map(a => `<div class="comment-bubble avoid-bubble">🙅 ${a.name}：${a.reason}</div>`).join('')}
+                    </div>
+                `).join('');
+                return;
+            }
+
+            if (filtered.length === 0) {
+                visitorSpotList.innerHTML = '<div class="card" style="text-align:center;">😢 沒有符合條件的景點</div>';
+                return;
+            }
+
+            visitorSpotList.innerHTML = filtered.map(spot => {
+                const voteCount = spot.votes?.length || 0;
+                const voters = spot.votes?.map(v => v.voterName).join('、') || '暫無';
+                const commentsHtml = (spot.comments || []).map(c => `<div class="comment-bubble">💬 ${c.name}：${c.text}</div>`).join('');
+                const avoidHtml = (spot.avoids || []).map(a => `<div class="comment-bubble avoid-bubble">⚠️ ${a.name}：${a.reason}</div>`).join('');
+
+                return `
+                    <div class="spot-card" data-spot-id="${spot.id}">
+                        <div class="spot-header">
+                            <span class="spot-name">${spot.name} ${spot.category === '購物' ? '🛍️' : spot.category === '餐廳' ? '🍽️' : spot.category === '啡酒' ? '☕' : spot.category === '住宿' ? '🏨' : '🚶'}</span>
+                            <div class="vote-badge">🗳️ ${voteCount} 票 <span style="font-size:0.8rem;">(${voters})</span></div>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 12px 0;">
+                            <div><strong>🏷️ 類別：</strong>${spot.category}</div>
+                            <div><strong>📍 地區：</strong>${spot.region}</div>
+                            <div><strong>⏰ 營業時間：</strong>${spot.hours}</div>
+                            <div><strong>🌟 特色：</strong>${spot.feature}</div>
+                            ${spot.url ? `<div><strong>🔗 網址：</strong><a href="${spot.url}" target="_blank">${spot.url}</a></div>` : ''}
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0;">
+                            <button class="small vote-btn" data-id="${spot.id}">🗳️ 投票 (有興趣)</button>
+                            <button class="small avoid-btn" data-id="${spot.id}">⚠️ 加入避雷</button>
+                            <button class="small comment-btn" data-id="${spot.id}">💬 新增評語</button>
+                        </div>
+                        <div><strong>💬 評語：</strong>${commentsHtml || '暫無評語'}</div>
+                        ${avoidHtml ? `<div style="margin-top:8px;"><strong>⚠️ 避雷記錄：</strong>${avoidHtml}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // 綁定按鈕事件
+            document.querySelectorAll('.vote-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    const voterName = prompt('請輸入您的姓名以投票：');
+                    if (!voterName || !voterName.trim()) return;
+                    const result = await apiPost({ action: 'addVote', spotId: id, voterName: voterName.trim() });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderVisitorSpots();
+                    } else {
+                        alert('投票失敗：' + result.error);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.avoid-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    const name = prompt('請輸入您的姓名：');
+                    if (!name || !name.trim()) return;
+                    const reason = prompt('請輸入避雷原因：');
+                    if (!reason || !reason.trim()) return;
+                    const result = await apiPost({ action: 'addAvoid', spotId: id, name: name.trim(), reason: reason.trim() });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderVisitorSpots();
+                    } else {
+                        alert('加入避雷失敗：' + result.error);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.comment-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    const name = prompt('請輸入您的姓名：');
+                    if (!name || !name.trim()) return;
+                    const text = prompt('請輸入評語：');
+                    if (!text || !text.trim()) return;
+                    const result = await apiPost({ action: 'addComment', spotId: id, name: name.trim(), text: text.trim() });
+                    if (result.ok) {
+                        await fetchAllData();
+                        renderVisitorSpots();
+                    } else {
+                        alert('新增評語失敗：' + result.error);
+                    }
+                });
+            });
+        }
+
+        // ---------- 訪客事件 ----------
+        searchBtn.addEventListener('click', () => renderVisitorSpots());
+        resetSearchBtn.addEventListener('click', () => {
+            visitorCategorySelect.value = '';
+            visitorRegionFilter.value = '';
+            visitorOpenFilter.value = 'all';
+            visitorSearchName.value = '';
+            visitorSearchFeature.value = '';
+            renderVisitorSpots();
+        });
+
+        sortByVotesBtn.addEventListener('click', () => {
+            currentSortByVotes = !currentSortByVotes;
+            sortByVotesBtn.textContent = currentSortByVotes ? '🗳️ 取消票數排序' : '🗳️ 按票數排序 (多→少)';
+            renderVisitorSpots();
+        });
+
+        showAvoidZoneBtn.addEventListener('click', () => {
+            showAvoidZone = !showAvoidZone;
+            showAvoidZoneBtn.textContent = showAvoidZone ? '🔙 返回景點列表' : '⚠️ 避雷專區';
+            renderVisitorSpots();
+        });
+
+        visitorRegionSelect.addEventListener('change', () => renderVisitorSpots());
+
+        // ---------- 初始化 ----------
+        (async function init() {
+            await fetchAllData();
+            renderAdminAll();
+            renderVisitorPanel();
+            adminLoginArea.classList.remove('hidden');
+            adminMainArea.classList.add('hidden');
+        })();
+    })();
+</script>
+</body>
+</html>
